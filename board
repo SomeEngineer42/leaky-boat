@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Runs Board Connect in its container: ./board ls, ./board pair, ./board apps, ./board --help
+# Uses this computer's network directly so it can find the Board.
+# The pairing token stays in board-tool/config. If this game has none, the one from bedtime-at-the-zoo next door is used.
+set -euo pipefail
+cd "$(dirname "$0")"
+docker image inspect board-connect:local >/dev/null 2>&1 || docker build -q -t board-connect:local board-tool >/dev/null
+config="${BOARD_CONFIG:-$PWD/board-tool/config}"; next="$PWD/../bedtime-at-the-zoo/board-tool/config"
+if [ -z "${BOARD_CONFIG:-}" ] && [ -z "$(ls -A "$config" 2>/dev/null)" ] && [ -n "$(ls -A "$next" 2>/dev/null)" ]; then config=$(cd "$next" && pwd); fi
+mkdir -p "$config"; chmod 700 "$config"
+tty=(); [ -t 0 ] && [ -t 1 ] && tty=(-it)
+exec docker run --rm "${tty[@]}" --network host -u "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+  -v "$config:/config" -v "$PWD:/w" -w /w ${BOARD_HOST:+-e BOARD_HOST} board-connect:local "$@"

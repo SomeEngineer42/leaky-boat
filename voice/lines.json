@@ -1,0 +1,15 @@
+{
+ "setup": "Pick a robot or a spaceship, and put it on your spot!",
+ "which": "Which piece is that? Tap the picture.",
+ "ready": "Everybody's ready! Press play.",
+ "start": "Oh no, the boat is leaking! Cover the water!",
+ "end": "We made it! What a trip!",
+ "shape": "Find the patch with the same shape.",
+ "bring": "Good! Now bring it to the hole.",
+ "whale": "A whale is coming! Hold on to your hand!",
+ "held": "Everybody held on! Hooray!",
+ "storm": "A storm! Rub the puddles away!",
+ "sun": "The sun is back. Keep sailing!",
+ "swim": "Splash! Everybody swim! Catch the fish!",
+ "land": "Land! Rub the treasure chest open!"
+}

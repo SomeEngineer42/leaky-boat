@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Leaky Boat</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f3b57;--ink:#fff6df;--sun:#ffd977;--deep:#103750;--mid:#22688f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2",ui-rounded,system-ui,sans-serif;overflow-x:clip}
+#stage{position:relative;width:min(100vw,177.78vh);margin:auto;background:var(--deep)}
+#stage:fullscreen{width:100vw;height:100vh;display:grid;place-items:center}
+canvas{display:block;width:100%;aspect-ratio:16/9;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#stage:fullscreen canvas{width:min(100vw,177.78vh)}
+button{font:700 17px/1 inherit;font-family:inherit;color:var(--ink);background:var(--mid);border:0;border-radius:14px;min-height:46px;min-width:46px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+#go{background:var(--sun);color:#3a2a10;font-size:24px;min-height:60px;padding:0 36px}
+#pause{position:absolute;left:1%;bottom:1.5%;background:#0008}
+#panel{position:absolute;inset:0;margin:auto;width:min(580px,92%);height:max-content;background:color-mix(in srgb,var(--deep) 94%,transparent);border-radius:28px;padding:20px 26px;text-align:center}
+#panel h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
+#panel p{margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:12px}
+.row:last-child{margin:0}
+#who button{display:grid;justify-items:center;gap:4px;padding:8px 10px;min-width:84px;border-radius:18px;font-size:16px}
+#who i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--deep) center/cover;color:var(--ink);font:800 24px/1 inherit;font-style:normal}
+[hidden]{display:none!important}
+#how{max-width:900px;margin:0 auto;padding:24px 20px 48px}
+#how dt{font-weight:800;color:var(--sun)}#how dd{margin:0 0 12px}
+.board #how{display:none}.board{overflow:hidden}
+</style></head><body>
+<section id="stage"><canvas id="c" width="1920" height="1080" aria-label="Leaky Boat game table"></canvas>
+<button id="pause" hidden>Pause</button>
+<section id="panel">
+<h1 id="title">Leaky Boat</h1><p id="msg"></p>
+<div class="row" id="who" role="group" aria-label="Who's playing"></div>
+<div class="row"><button id="go">Set up</button></div>
+<div class="row"><button id="again" hidden>Start over</button><button id="redo" hidden>Set up again</button><button id="snd" aria-pressed="true">Sound on</button><button id="full">Full screen</button><button id="teach" hidden>Wrong colors?</button></div>
+</section></section>
+<section id="how"><h2>How to play</h2><dl>
+<dt>Setting up</dt><dd>Pick who's playing, then everyone puts any robot or spaceship on a spot. That piece sets your color. Tap the stars to change that player's level. To swap seats, tap one player's picture and then another place.</dd>
+<dt>Stop the leaks</dt><dd>Cover squirting water with your piece or your hand. Rub small leaks until they are fixed.</dd>
+<dt>Holes with a shape</dt><dd>Level 1: hold your piece on the hole and it gets fixed. Level 2: first touch the patch with the same shape, then bring it to the hole. Level 3: also turn your piece until the patch fits.</dd>
+<dt>The whale</dt><dd>When the whale comes, everyone holds on to their hand print.</dd>
+<dt>The storm</dt><dd>Rub all the puddles away together.</dd>
+<dt>Too much water?</dt><dd>Then everyone goes for a swim with the fish, and the boat pops back up. Nobody loses.</dd>
+<dt>On a computer</dt><dd>Drag a piece to move it. To turn it, drag the round knob in front of it or use the mouse wheel over it.</dd>
+</dl></section>
+<script src="voice.js"></script>
+<script src="kit.js"></script>
+<script src="game.js"></script>
+</body></html>

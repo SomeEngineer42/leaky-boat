@@ -1,0 +1,15 @@
+# private to this household
+board-tool/config/
+play-logs/
+board-shots/
+# Board's own files (download them from dev.board.fun)
+*.tflite
+*.tgz
+*.webapp.zip
+# built
+node_modules/
+__pycache__/
+board-app/dist/
+board-app/index.html
+board-app/public/*.js
+voice/computer/
