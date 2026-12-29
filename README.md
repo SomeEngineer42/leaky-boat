@@ -31,3 +31,6 @@ The game records each round: how long it took, what each player got done, how lo
 
 ## Spoken lines
 Board has no speech of its own, so the lines are sound files. `./make-voice.sh` builds them into `game/voice.js` in a container, using recordings from `voice/family` where there are any and a computer voice elsewhere (Piper with the LJSpeech voice, made from public domain recordings). The lines are in `voice/lines.json`. `TODO.md` lists what to record before publishing.
+
+## License
+[MIT](LICENSE)
